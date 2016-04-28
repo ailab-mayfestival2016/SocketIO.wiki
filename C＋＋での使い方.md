@@ -1,3 +1,6 @@
+#sio::clientクラス
+接続全体を管理するクラス。これのインスタンスを一つ保持して全ての操作を行う。
+
 ###sio::clientのインスタンス生成
 引数なしのデフォルトコンストラクタのみpublicのため、
 	sio::client client;
@@ -75,13 +78,30 @@ close()を呼んでおらず、何かの拍子に切断された場合は、自�
 	typedef std::function<void(std::string const& nsp)> socket_listener;//ハンドラの型
 ハンドラの引数は、閉じた名前空間の名前。
 
-###接続の仕方例
-	void onSocketOpen(const std::string& nsp){
-		if(nsp=="/"){
-			client.socket(nsp).on('an event',&onAnEvent);
-		}
-	}
-	sio::client client;//コンストラクタは引数なし。
-	//sio::clientが管理するイベントハンドラ(後述)は接続前に登録する。
-	//client.set_socket_open_listener(&onSocketOpen);
-	client.connect("http://192.168.1.1:8000");//接続先をURIで指定する。
+#sio::socketクラス
+特定の名前空間における実際の通信を行うためのクラス。直接は生成できない。
+###インスタンスの取得
+
+	sio::socket::ptr sio::client::socket(const std::string& nsp);
+によって取得できる。引数には名前空間(省略した場合はデフォルト値("/"))を与える。  
+返り値の`sio::socket::ptr`は`std::shared_ptr<sio::socket>`のtypedef。
+
+###データの送信(イベントの発行)
+
+	void sio::socket::emit(std::string const& name, message::list const& msglist = nullptr, std::function<void (message::list const&)> const& ack = nullptr);
+で行う。nameはイベント名、msglistはデータリスト。第3引数は受信通知のハンドラ(省略可、むしろ今回のプロジェクトでは使わないでほしい)。  
+msglistは、複数のデータを入れることができるが、基本的にはArrayやObjectで包んで単一のデータにしてほしい。
+
+###イベントの登録
+
+	void sio::socket::on(const std::string& event, const event_listener& listener);
+で登録する。eventにイベント名を与え、listenerには受信時のハンドラを与える。  
+`event_listener`は`std::function<void(sio::event& event)>`のtypedef。  
+
+###sio::eventクラス
+sio::socketで受信したイベントデータを格納するためのクラス。よく使いそうなのは以下の二つ。  
+
+	const message::ptr& get_message();
+	const message::list& sio::event::get_messages();
+前者は一つのデータのみを取得し、後者は複数のデータが含まれる場合に使う。  
+ただし、基本的には複数データであってもArrayやObjectでまとめることになるはずなので、前者でよい。
