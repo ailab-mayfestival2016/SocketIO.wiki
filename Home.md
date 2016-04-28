@@ -36,15 +36,16 @@ Server.jsを実行する。
 ###Python Client###
 
 1. 必要なファイル
- + sioclient.py
  + sioclientCpp.pydまたはsioclientCpp.so
 
-2. どうにかしてsioclientをimportする  
-	`import sioclient`
+2. どうにかしてsioclientCppをimportする  
+	`import sioclientCpp`
 
 ###C++ Client###
 
 1. 必要なファイル  
  + include以下全部
  + lib以下全部
+
+2. これらをコンパイラのパスに追加して、sio_client.hとJSON.hをインクルードして使う。
 
