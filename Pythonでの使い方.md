@@ -8,7 +8,7 @@ WindowsならsioclientCpp.dllを、LinuxならsioclientCpp.soを見える位置�
 ####接続
 
 	client.connect(uri):
-+   `uri` : 接続先のURI。例えば"http://localhost:8000"など。  
++   `uri` : 接続先のURI。例えば`"http://localhost:8000"`など。  
 close()を呼んでおらず、何かの拍子に切断された場合は、自動的に再接続を試みてくれる。
 
 ####切断
@@ -23,7 +23,7 @@ close()を呼んでおらず、何かの拍子に切断された場合は、自�
 以下の7種類あるが、基本的にはSocket Openイベントくらいしか使わない。
 * Openイベント
 
-通信が確立したときに発生するイベント
+通信が確立したときに発生するイベント  
 `void handler(void)`型で受ける。登録は、  
 
 	client.set_open_listener(handler)
