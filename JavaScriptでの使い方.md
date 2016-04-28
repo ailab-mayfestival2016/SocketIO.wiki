@@ -1,5 +1,7 @@
 本家の通りでよい。
-HTMLに`<script src="https://cdn.socket.io/socket.io-1.4.5.js"></script>`を入れておく。  
+HTMLに  
+`<script src="https://cdn.socket.io/socket.io-1.4.5.js"></script>`  
+を入れておく。  
 
 	var socket;
 	var uri="http://localhost:8000";
