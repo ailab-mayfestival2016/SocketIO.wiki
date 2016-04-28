@@ -25,27 +25,3 @@ Installation(Client)
 
 ###ビルド済みのものを使う場合###
 1. Prebuildフォルダにある各自のプラットフォームと言語に合ったものをコピーするなりして使う。
-
-Usage
------
-###Server###
-Server.jsを実行する。  
-	`node Server.js`  
-ポート番号はスクリプト内での初期化時のlistenの引数で指定。  
-	var io = require('socket.io').listen(8000);
-###Python Client###
-
-1. 必要なファイル
- + sioclientCpp.pydまたはsioclientCpp.so
-
-2. どうにかしてsioclientCppをimportする  
-	`import sioclientCpp`
-
-###C++ Client###
-
-1. 必要なファイル  
- + include以下全部
- + lib以下全部
-
-2. これらをコンパイラのパスに追加して、sio_client.hとJSON.hをインクルードして使う。
-
