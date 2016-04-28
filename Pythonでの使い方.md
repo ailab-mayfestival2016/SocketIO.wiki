@@ -2,10 +2,10 @@
 WindowsならsioclientCpp.dllを、LinuxならsioclientCpp.soを見える位置において、インポート。例えば、  
 `import sioclientCpp as sio`
 #Clientクラス
-###sio::clientのインスタンス生成
+###Clientのインスタンス生成
 以下のように、引数なしのコンストラクタで初期化する。  
 	client=sioclientCpp.Client() 
-###sio::clientの接続、切断
+###Clientの接続、切断
 ####接続
 
 	client.connect(uri):
@@ -20,7 +20,7 @@ close()を呼んでおらず、何かの拍子に切断された場合は、自�
 前者はノンブロッキング。後者は閉じるのを待つ。基本的にはどちらも使わなくてもプログラムの終了と同時に自動的に切断される。  
 使うとすれば自主的に一度切断して後々再接続したい場合くらいか。
 
-###sio::clientが管理するイベント 
+###Clientが管理するイベント 
 以下の7種類あるが、基本的にはSocket Openイベントくらいしか使わない。
 * Openイベント
 
@@ -72,7 +72,7 @@ close()を呼んでおらず、何かの拍子に切断された場合は、自�
 	client.set_socket_open_listener(handler)
 で行う。
 ハンドラの引数は、開いた名前空間の名前。  
-このイベント内で、各名前空間で発生した具体的なイベントに対するハンドラを登録する。
+このイベント内で、各名前空間で発生したデータ受信イベントに対するハンドラを登録する。
 
 + Socket Closeイベント  
 
