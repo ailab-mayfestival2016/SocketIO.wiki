@@ -24,34 +24,34 @@ close()を呼んでおらず、何かの拍子に切断された場合は、自�
 
 通信が確立したときに発生するイベント
 
-	set_open_listener(con_listener const& l);  
-	typedef std::function<void(void)> con_listener;
+	void sio::client::set_open_listener(con_listener const& l);//ハンドラを登録 
+	typedef std::function<void(void)> con_listener;//ハンドラの型
 + Failイベント  
 
 通信の確立に失敗したときに発生するイベント  
 
-	set_fail_listener(con_listener const& l);  
-	typedef std::function<void(void)> con_listener;
+	void sio::client::set_fail_listener(con_listener const& l);//ハンドラを登録
+	typedef std::function<void(void)> con_listener;//ハンドラの型
 
 + Reconnectingイベント
 
 通信を再開しようとするときに発生するイベント  
 
-	set__listener(con_listener const& l);
-	typedef std::function<void(void)> con_listener;
+	void sio::client::set_reconnecting_listener(con_listener const& l);//ハンドラを登録
+	typedef std::function<void(void)> con_listener;//ハンドラの型
 + Reconnectイベント  
 
 通信が再開されたときに発生するイベント  
 
-	set_reconnect_listener(reconnect_listener const& l);
-	typedef std::function<void(unsigned, unsigned)> reconnect_listener;
+	void sio::client::set_reconnect_listener(reconnect_listener const& l);//ハンドラを登録
+	typedef std::function<void(unsigned, unsigned)> reconnect_listener;//ハンドラの型
 ハンドラに引数として与えられる二つの値の意味は不明。
 + Closeイベント  
 
 通信が確立したときに発生するイベント  
 
-	set_close_listener(close_listener const& l);
-	typedef std::function<void(close_reason const& reason)> close_listener;
+	void sio::client::set_close_listener(close_listener const& l);//ハンドラを登録
+	typedef std::function<void(close_reason const& reason)> close_listener;//ハンドラの型
 ハンドラの引数として与えられるclose_reasonは、以下の列挙体。  
 
 	enum close_reason{
@@ -62,8 +62,8 @@ close()を呼んでおらず、何かの拍子に切断された場合は、自�
 
 ある名前空間のSocketが開いたときに発生するイベント  
 
-	void set_socket_open_listener(socket_listener const& l);
-	typedef std::function<void(std::string const& nsp)> socket_listener;
+	void sio::client::set_socket_open_listener(socket_listener const& l);//ハンドラを登録
+	typedef std::function<void(std::string const& nsp)> socket_listener;//ハンドラの型
 ハンドラの引数は、開いた名前空間の名前。  
 このイベント内で、各名前空間で発生した具体的なイベントに対するハンドラを登録する。
 
@@ -71,8 +71,8 @@ close()を呼んでおらず、何かの拍子に切断された場合は、自�
 
 ある名前空間のSocketが閉じたときに発生するイベント  
 
-	void set_socket_close_listener(socket_listener const& l);
-	typedef std::function<void(std::string const& nsp)> socket_listener;
+	void sio::client::set_socket_close_listener(socket_listener const& l);//ハンドラを登録
+	typedef std::function<void(std::string const& nsp)> socket_listener;//ハンドラの型
 ハンドラの引数は、閉じた名前空間の名前。
 
 ###接続の仕方例
