@@ -1,6 +1,7 @@
 ###モジュールのインポート
 WindowsならsioclientCpp.dllを、LinuxならsioclientCpp.soを見える位置において、インポート。例えば、  
 `import sioclientCpp as sio`
+#Clientクラス
 ###sio::clientのインスタンス生成
 以下のように、引数なしのコンストラクタで初期化する。  
 	client=sioclientCpp.Client() 
@@ -82,3 +83,29 @@ close()を呼んでおらず、何かの拍子に切断された場合は、自�
 で行う。
 ハンドラの引数は、閉じた名前空間の名前。
 
+#Socketクラス
+特定の名前空間における実際の通信を行うためのクラス。直接は生成できない。
+###インスタンスの取得
+
+	soc=client.socket(nsp);
+によって取得できる。引数には名前空間(省略した場合はデフォルト値("/"))を与える。  
+
+###データの送信(イベントの発行)
+
+	soc.emit(name,msglist=None,ack=None);
+で行う。nameはイベント名、msglistはデータリスト。第3引数は受信通知のハンドラ(省略可、むしろ今回のプロジェクトでは使わないでほしい)。  
+msglistは、複数のデータを入れることができるが、基本的にはArrayやObjectで包んで単一のデータにしてほしい。また、Noneを明示的に指定するのはなるべく避けてほしい。
+
+###イベントの登録
+
+	soc.on(name,handler);
+で登録する。nameにイベント名を与え、listenerには受信時のハンドラを与える。  
+ハンドラはEventクラスのインスタンスを引数に取る。
+
+###Eventクラス
+Socketで受信したイベントデータを格納するためのクラス。よく使いそうなのは以下の二つ。  
+
+	data=event.get_message();
+	data=event.get_messages();
+前者は一つのデータのみを取得し、後者は複数のデータが含まれる場合に使う。  
+ただし、基本的には複数データであってもArrayやObjectでまとめることになるはずなので、前者でよい。
