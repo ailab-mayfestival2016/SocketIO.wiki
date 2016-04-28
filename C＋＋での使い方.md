@@ -68,7 +68,7 @@ close()を呼んでおらず、何かの拍子に切断された場合は、自�
 	void sio::client::set_socket_open_listener(socket_listener const& l);//ハンドラを登録
 	typedef std::function<void(std::string const& nsp)> socket_listener;//ハンドラの型
 ハンドラの引数は、開いた名前空間の名前。  
-このイベント内で、各名前空間で発生した具体的なイベントに対するハンドラを登録する。
+このイベント内で、各名前空間で発生したデータ受信イベントに対するハンドラを登録する。
 
 + Socket Closeイベント  
 
