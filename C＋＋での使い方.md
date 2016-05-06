@@ -1,7 +1,7 @@
 1. 必要なファイル  
  + include以下全部
  + lib以下全部
-2. これらをコンパイラのパスに追加して、sio_client.hとJSON.hをインクルードして使う。
+2. これらをコンパイラのパスに追加して、sio_client.hとObject.hをインクルードして使う。
 3. 多分pthreadが必要なので、コンパイラオプションに-pthreadを追加したりする。
 
 #sio::clientクラス
