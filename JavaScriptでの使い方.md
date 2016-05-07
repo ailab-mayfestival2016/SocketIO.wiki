@@ -13,7 +13,9 @@ HTMLに
 		'room':dst
 		'data':sendData
 	}
-のようにする。大体の例は以下のようになる。
+のようにする。
+
+大まかな例は以下のようになる。
 
 	var socket;
 	var uri="http://localhost:8000";
@@ -23,8 +25,8 @@ HTMLに
 		//接続時のイベント
 		socket.on('connect', function() {
 			//受信イベントハンドラ
-			socket.on('server push', function (data) {
-				console.log("connected");
+			socket.on('sample event', function (data) {
+				console.log(JSON.stringify(data));
 			});
 			//切断時の処理
 			socket.on('disconnect', function (data) {
