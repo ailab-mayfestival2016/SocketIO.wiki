@@ -4,16 +4,15 @@ HTMLに
 を入れておく。  
 
 よくあるサンプルの通りに作ればよい。五月祭用の注意点としては、
-1. `on('connect',function)`の中で`socket.emit('enter_room',{room:"Client"})`を呼ぶ。(`"Client"`の部分は各アプリケーション固有の名称を決めて使う)
-これがないとサーバからデータを転送してもらえない。 
-2. データをどこかに送りたい場合は、イベント名を`eventName`、宛先を`dst`(配列として)、具体的なデータを`sendData`として、
 
-	socket.emit('transfer',{
+* `on('connect',function)`の中で`socket.emit('enter_room',{room:"Client"})`を呼ぶ。(`"Client"`の部分は各アプリケーション固有の名称を決めて使う)
+これがないとサーバからデータを転送してもらえない。 
+* データをどこかに送りたい場合は、イベント名を`eventName`、宛先を`dst`(配列として)、具体的なデータを`sendData`として、
+`socket.emit('transfer',{
 		'event':eventName,
 		'room':dst
 		'data':sendData
-	}
-のようにする。
+	});`のようにする。
 
 大まかな例は以下のようになる。
 
@@ -46,5 +45,5 @@ HTMLに
 			'event':eventName,
 			'room':dst
 			'data':sendData
-		};
+		});
 	}
